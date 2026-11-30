@@ -323,24 +323,25 @@ var TODO = [
 /* ====================================================================== */
 /* WHAT'S ON. To add an event, copy one { ... } line and change the words.
    "until" (year-month-day) hides an event automatically once that date has passed.
-   Events without "until" always show, so use those for yearly highlights. */
+   Events without "until" always show, so use those for yearly highlights.
+   "drive" is the drive time from the cottage in minutes; each group is listed nearest first. */
 var WHATSON = [
   { group: "Christmas 2026", items: [
-    { n: "Ruthin Christmas Extravaganza", d: "Sat 28 Nov", until: "2026-11-28", where: "Ruthin", ll: "Ruthin Castle, Ruthin LL15 2NU", t: "Ruthin Artisan Markets' Christmas fair, 10am to 3.30pm, with stalls indoors and out at Nantclwyd y Dre and in the grounds of Ruthin Castle. Handmade gifts, crafts, local food and drink.", url: "https://www.facebook.com/RuthinArtisanMarkets/" },
-    { n: "Rhyl Merry Makers & Christmas lights", d: "Sat 28 Nov", until: "2026-11-28", where: "Rhyl", ll: "Queen's Market, Rhyl", t: "Free crafts, games, music and Christmas characters at Queen's Market from 12 noon to 4pm, then music and the lights switch-on on the High Street from 4pm.", url: "https://rhyltowncouncil.org.uk/en/events/merry-makers-2026-11-28" },
-    { n: "Denbigh festive markets & lights", d: "Sun 29 Nov", until: "2026-11-29", where: "Denbigh town centre", ll: "Denbigh town centre, Denbigh LL16 3NU", t: "From 12 noon: festive markets, live entertainment, family activities, hot food and drink, Father Christmas, and the Christmas lights celebrations.", url: "https://www.denbightowncouncil.gov.uk/images/2026_christmas_poster_edited.pdf" },
-    { n: "Rhuddlan Christmas market", d: "Sat 12 Dec", until: "2026-12-12", where: "Rhuddlan", ll: "The New Inn, Rhuddlan", t: "A small Christmas market in the beer garden of The New Inn, 2pm to 6pm.", url: "https://visitrhuddlan.co.uk/events/the-new-inn-christmas-market/" },
-    { n: "Vale Vineyard Christmas opening", d: "12, 19 & 20 Dec", until: "2026-12-20", where: "Llandyrnog", ll: "53.210366,-3.380964", t: "Mulled wine and mince pies at the cellar door of our local vineyard, just down the road. The shop is open to try and buy their award-winning wines, plus gift vouchers for vineyard tours and wine tastings. Open 11am to 3pm on Saturday 12, Saturday 19 and Sunday 20 December, signposted from the B5429.", tel: "07815 140945", url: "https://valevineyard.co.uk/" },
-    { n: "Llangollen Railway Santa Specials", d: "28 Nov to 24 Dec", until: "2026-12-24", where: "Llangollen", ll: "Llangollen Railway Station, Llangollen LL20 8SN", t: "A steam train trip through the Dee Valley in decorated carriages, with a visit from Santa and a gift for every child. Selected dates, so book ahead.", url: "https://llangollen-railway.co.uk/santa-special/" },
-    { n: "Aladdin at Rhyl Pavilion", d: "5 to 31 Dec", until: "2026-12-31", where: "Rhyl", ll: "Rhyl Pavilion Theatre, Rhyl LL18 3AQ", t: "This year's family pantomime, full of comedy, colourful costumes and special effects. Book ahead.", url: "https://rhylpavilion.co.uk/whats-on/" } ] },
+    { n: "Ruthin Christmas Extravaganza", drive: 18, d: "Sat 28 Nov", until: "2026-11-28", where: "Ruthin", ll: "Ruthin Castle, Ruthin LL15 2NU", t: "Ruthin Artisan Markets' Christmas fair, 10am to 3.30pm, with stalls indoors and out at Nantclwyd y Dre and in the grounds of Ruthin Castle. Handmade gifts, crafts, local food and drink.", url: "https://www.facebook.com/RuthinArtisanMarkets/" },
+    { n: "Rhyl Merry Makers & Christmas lights", drive: 25, d: "Sat 28 Nov", until: "2026-11-28", where: "Rhyl", ll: "Queen's Market, Rhyl", t: "Free crafts, games, music and Christmas characters at Queen's Market from 12 noon to 4pm, then music and the lights switch-on on the High Street from 4pm.", url: "https://rhyltowncouncil.org.uk/en/events/merry-makers-2026-11-28" },
+    { n: "Denbigh festive markets & lights", drive: 10, d: "Sun 29 Nov", until: "2026-11-29", where: "Denbigh town centre", ll: "Denbigh town centre, Denbigh LL16 3NU", t: "From 12 noon: festive markets, live entertainment, family activities, hot food and drink, Father Christmas, and the Christmas lights celebrations.", url: "https://www.denbightowncouncil.gov.uk/images/2026_christmas_poster_edited.pdf" },
+    { n: "Rhuddlan Christmas market", drive: 20, d: "Sat 12 Dec", until: "2026-12-12", where: "Rhuddlan", ll: "The New Inn, Rhuddlan", t: "A small Christmas market in the beer garden of The New Inn, 2pm to 6pm.", url: "https://visitrhuddlan.co.uk/events/the-new-inn-christmas-market/" },
+    { n: "Vale Vineyard Christmas opening", drive: 5, d: "12, 19 & 20 Dec", until: "2026-12-20", where: "Llandyrnog", ll: "53.210366,-3.380964", t: "Mulled wine and mince pies at the cellar door of our local vineyard, just down the road. The shop is open to try and buy their award-winning wines, plus gift vouchers for vineyard tours and wine tastings. Open 11am to 3pm on Saturday 12, Saturday 19 and Sunday 20 December, signposted from the B5429.", tel: "07815 140945", url: "https://valevineyard.co.uk/" },
+    { n: "Llangollen Railway Santa Specials", drive: 35, d: "28 Nov to 24 Dec", until: "2026-12-24", where: "Llangollen", ll: "Llangollen Railway Station, Llangollen LL20 8SN", t: "A steam train trip through the Dee Valley in decorated carriages, with a visit from Santa and a gift for every child. Selected dates, so book ahead.", url: "https://llangollen-railway.co.uk/santa-special/" },
+    { n: "Aladdin at Rhyl Pavilion", drive: 25, d: "5 to 31 Dec", until: "2026-12-31", where: "Rhyl", ll: "Rhyl Pavilion Theatre, Rhyl LL18 3AQ", t: "This year's family pantomime, full of comedy, colourful costumes and special effects. Book ahead.", url: "https://rhylpavilion.co.uk/whats-on/" } ] },
   { group: "Every week", items: [
-    { n: "Mold street market", d: "Wed & Sat", where: "Mold", ll: "Daniel Owen Square, Mold", t: "One of the biggest street markets in North Wales, with over 70 stalls along the High Street selling fresh fruit and veg, cheese, meat, plants and more. The indoor market is open Monday to Saturday.", url: "https://www.flintshire.gov.uk/en/LeisureAndTourism/Tourism/Mold-Market.aspx" } ] },
+    { n: "Mold street market", drive: 25, d: "Wed & Sat", where: "Mold", ll: "Daniel Owen Square, Mold", t: "One of the biggest street markets in North Wales, with over 70 stalls along the High Street selling fresh fruit and veg, cheese, meat, plants and more. The indoor market is open Monday to Saturday.", url: "https://www.flintshire.gov.uk/en/LeisureAndTourism/Tourism/Mold-Market.aspx" } ] },
   { group: "Highlights through the year", items: [
-    { n: "Llandudno Victorian Extravaganza", d: "Early May", where: "Llandudno", t: "Three days of Victorian fun across the town over the May Day bank holiday weekend, with a funfair, parades, vintage vehicles and street entertainment. Free entry." },
-    { n: "Llangollen International Eisteddfod", d: "July", where: "Llangollen", ll: "Royal International Pavilion, Llangollen", t: "Singers, choirs and dancers from around the world, with evening concerts. 2027 is the 80th festival, from 7 to 11 July.", url: "https://international-eisteddfod.co.uk/" },
-    { n: "Denbigh & Flint Show", d: "August", where: "Denbigh", t: "A traditional one-day agricultural show with livestock, horses, trade stands and a food hall. Next show: Thursday 19 August 2027.", url: "https://www.denbighandflintshow.com/" },
-    { n: "Mold Food & Drink Festival", d: "September", where: "Mold", t: "A big weekend of local food and drink, cookery demos and live music in the town centre. Next festival: 18 and 19 September 2027.", url: "https://moldfoodfestival.co.uk/" },
-    { n: "Denbigh Plum Feast", d: "October", where: "Denbigh", ll: "Denbigh Town Hall, Denbigh", t: "A day at Denbigh Town Hall celebrating the Denbigh plum, Wales' own variety, with local food and drink stalls. Usually early October." } ] }
+    { n: "Llandudno Victorian Extravaganza", drive: 30, d: "Early May", where: "Llandudno", t: "Three days of Victorian fun across the town over the May Day bank holiday weekend, with a funfair, parades, vintage vehicles and street entertainment. Free entry." },
+    { n: "Llangollen International Eisteddfod", drive: 35, d: "July", where: "Llangollen", ll: "Royal International Pavilion, Llangollen", t: "Singers, choirs and dancers from around the world, with evening concerts. 2027 is the 80th festival, from 7 to 11 July.", url: "https://international-eisteddfod.co.uk/" },
+    { n: "Denbigh & Flint Show", drive: 10, d: "August", where: "Denbigh", t: "A traditional one-day agricultural show with livestock, horses, trade stands and a food hall. Next show: Thursday 19 August 2027.", url: "https://www.denbighandflintshow.com/" },
+    { n: "Mold Food & Drink Festival", drive: 25, d: "September", where: "Mold", t: "A big weekend of local food and drink, cookery demos and live music in the town centre. Next festival: 18 and 19 September 2027.", url: "https://moldfoodfestival.co.uk/" },
+    { n: "Denbigh Plum Feast", drive: 10, d: "October", where: "Denbigh", ll: "Denbigh Town Hall, Denbigh", t: "A day at Denbigh Town Hall celebrating the Denbigh plum, Wales' own variety, with local food and drink stalls. Usually early October." } ] }
 ];
 
 var BEACHES = [
@@ -422,6 +423,7 @@ function place(p, chip) {
   var meta = [];
   if (p.pc) meta.push("Postcode: <b>" + esc(p.pc) + "</b>");
   else if (p.where) meta.push("Area: <b>" + esc(p.where) + "</b>");
+  if (p.drive) meta.push("Drive: <b>About " + p.drive + " min</b>");
   if (p.walk) meta.push("Walk: <b>" + esc(p.walk) + "</b>");
   if (p.web && !p.url) meta.push("Web: <b>" + esc(p.web) + "</b>");
   return '<article class="card"><div class="head-row"><h3>' + esc(p.n) + "</h3>" + (chip || "") + "</div><p>" + esc(p.t) + "</p>" + (meta.length ? '<div class="meta">' + meta.join("") + "</div>" : "") +
@@ -502,10 +504,10 @@ var VIEWS = {
   },
   whatson: function () {
     var today = new Date().toISOString().slice(0, 10);
-    return '<p class="intro">Markets, festivals and events near the cottage. Dates can change, so please check before you set off.</p>' +
+    return '<p class="intro">Markets, festivals and events near the cottage, nearest first. Drive times are from the cottage. Dates can change, so please check before you set off.</p>' +
       '<div class="card"><div class="head-row"><h3>See what\'s on during your stay</h3></div><p>For concerts, shows and events on the dates you\'re here, have a look at the North Wales events calendar.</p><div class="actions"><a class="btn map-btn" target="_blank" rel="noopener" href="https://www.gonorthwales.co.uk/whats-on">' + WEB_ICON + ' North Wales events calendar</a></div></div>' +
       WHATSON.map(function (g) {
-        var items = g.items.filter(function (p) { return !p.until || p.until >= today; });
+        var items = g.items.filter(function (p) { return !p.until || p.until >= today; }).sort(function (a, b) { return (a.drive || 999) - (b.drive || 999); });
         if (!items.length) return "";
         return '<div class="sub">' + esc(g.group) + '</div><div class="grid2">' + items.map(function (p) { return place(p, '<span class="chip">' + esc(p.d) + "</span>"); }).join("") + "</div>";
       }).join("");
