@@ -197,6 +197,15 @@ a.tel { color: inherit; text-decoration: none; }
 .book-direct h3 { font-family: var(--font-title); font-weight: 700; font-size: 38px; line-height: 1; color: var(--forest); margin-top: 2px; }
 .book-direct p { font-style: italic; color: var(--muted); font-size: 15px; margin-top: 4px; max-width: 36em; }
 .book-direct .btn { background: var(--forest); color: #fff; flex: none; }
+/* Google review card */
+.g-review { background: var(--card); border: 1px solid var(--gold); border-radius: var(--radius); padding: 22px 24px; display: flex; flex-wrap: wrap; gap: 20px 28px; align-items: center; }
+.g-review .g-copy { flex: 1 1 300px; min-width: 0; display: grid; gap: 8px; justify-items: start; }
+.g-review h3 { font-family: var(--font-title); font-weight: 700; font-size: 40px; line-height: 1; color: var(--forest); }
+.g-review p { font-style: italic; color: var(--muted); max-width: 34em; }
+.g-review .stars { color: var(--gold); font-size: 22px; letter-spacing: 4px; line-height: 1; }
+.g-review .btn { background: var(--forest); color: #fff; margin-top: 4px; }
+.g-review .g-qr { display: grid; justify-items: center; gap: 6px; flex: none; }
+.g-review .g-qr .small { text-align: center; max-width: 12em; }
 @media (prefers-reduced-motion: reduce) { .tile:active { transform: none; } }
 </style>
 </head>
@@ -222,6 +231,7 @@ var GUIDE = {
   website: "https://escapetothestables.co.uk",
   instagram: "https://www.instagram.com/escapetothestables/",
   facebook: "https://www.facebook.com/profile.php?id=100063806363139",
+  googleReview: "https://search.google.com/local/writereview?placeid=ChIJVQuw8RQtZUgRDmmC6c-elM8",
   signup: "",              /* paste the mailing-list sign-up link here */
   location: { postcode: "LL16 4HY", gps: "53.199508, -3.351965", w3w: "///forecast.gratuity.farm" },
   idleMinutes: 3           /* return to the home screen after this many minutes untouched */
@@ -389,7 +399,7 @@ var SECTIONS = [
   { id: "checkout", title: "Check-out", blurb: "10am, and before you leave" },
   { id: "contact", title: "Contact us", blurb: "Suzy and Arwel" },
   { id: "emergency", title: "Emergencies", blurb: "999, hospital, taxis" },
-  { id: "stay", title: "Share your stay", blurb: "Follow us for offers, check in and tag us", feature: true },
+  { id: "stay", title: "Share your stay", blurb: "Leave a Google review, follow us and tag us", feature: true },
   { id: "feedback", title: "Suggestions & feedback", blurb: "Tell us what you loved, or what we could do better", feature: true, alt: true }
 ];
 
@@ -534,7 +544,7 @@ var VIEWS = {
     return '<div class="notice"><strong>Check-out is at 10am.</strong> We may ask to enter the back courtyard from 9am to start emptying the hot tub.</div>' +
       '<div class="card"><h3>Before you leave</h3><ol class="list">' + steps.map(function (s) { return "<li><b>" + s[0] + "</b> " + s[1] + "</li>"; }).join("") + "</ol></div>" +
       '<div class="notice green"><strong>Any suggestions?</strong> We\'d love to hear them. <a class="btn" style="margin-top:8px" href="#feedback">Send a suggestion</a></div>' +
-      "<p class=\"intro\">We hope you've had a wonderful break and will consider staying with us again. If you enjoyed your stay, we'd love a review and a tag on social media.</p>";
+      "<p class=\"intro\">We hope you've had a wonderful break and will consider staying with us again. If you enjoyed your stay, we'd love a review and a tag on social media.</p>" + googleCard();
   },
   feedback: function () {
     return '<p class="intro">Got a suggestion, or something you loved? Let us know. Every note helps us make Forge Cottage even better.</p>' +
@@ -563,7 +573,7 @@ var VIEWS = {
   stay: function () {
     function link(url, inner, cls) { return '<a class="' + (cls || "btn") + '" href="' + esc(url) + '" target="_blank" rel="noopener">' + inner + "</a>"; }
     var signup = GUIDE.signup ? link(GUIDE.signup, "Sign me up") : '<span class="pending" style="width:auto;height:auto;min-height:0;padding:10px 18px;display:inline-block;border-radius:999px">Sign-up link coming soon</span>';
-    return '<section class="share-hero"><img class="hero-bg" src="img/night.jpg" alt=""><div class="share-hero-in"><div class="eyebrow" style="color:var(--gold-soft)">Enjoying Forge Cottage?</div><h3>Share your stay with us</h3><div class="social">' + link(GUIDE.facebook, FB_LOGO, "social-link") + link(GUIDE.instagram, IG_LOGO, "social-link") + '</div><p>We\'re a small family business and every check-in, tag and review really helps. <b>Drop us a follow</b> so you\'re first to see our offers, last-minute dates and news.</p></div></section>' +
+    return '<section class="share-hero"><img class="hero-bg" src="img/night.jpg" alt=""><div class="share-hero-in"><div class="eyebrow" style="color:var(--gold-soft)">Enjoying Forge Cottage?</div><h3>Share your stay with us</h3><div class="social">' + link(GUIDE.facebook, FB_LOGO, "social-link") + link(GUIDE.instagram, IG_LOGO, "social-link") + '</div><p>We\'re a small family business and every check-in, tag and review really helps. <b>Drop us a follow</b> so you\'re first to see our offers, last-minute dates and news.</p></div></section>' + googleCard() +
       '<article class="share-main"><div class="share-copy"><span class="chip">Guests hear first</span><h3>Join our mailing list</h3><p>Be the first to hear about last-minute dates, special offers and what\'s new at Escape to the Stables, before they go anywhere else. No spam, and you can unsubscribe any time.</p><div class="actions">' + signup + '</div></div></article>' +
       '<div class="share-grid">' +
       '<article class="share-card">' + link(GUIDE.facebook, FB_LOGO, "social-link big-logo") + '<div><h3>Check in on Facebook</h3><p>Open our page, tap <b>Check in</b> and let your friends know where you\'re staying. Then hit <b>Follow</b> so you don\'t miss our offers and last-minute deals.</p></div>' + link(GUIDE.facebook, "Follow on Facebook") + '</article>' +
@@ -571,10 +581,13 @@ var VIEWS = {
       '<article class="share-card">' + link(GUIDE.website, '<img src="img/hills.jpg" alt="" style="width:72px;height:72px;border-radius:50%;object-fit:cover">', "social-link big-logo") + '<div><h3>Come back soon</h3><p>Book your next stay direct on our website, <b>escapetothestables.co.uk</b>.</p></div>' + link(GUIDE.website, "Visit our website") + '</article>' +
       '</div>' +
       '<div class="notice"><strong>Photo ideas:</strong> the hot tub under the stars, Forge Cottage lit up at night, sunset over the Clwydian Range, a cosy evening by the wood stove, or a cone from Chilly Cow.</div>' +
-      "<p class=\"intro\">Had a lovely time? A review means the world to us, and helps other guests find us.</p>" +
       '<div class="actions"><a class="btn map-btn" href="#feedback">Send us a suggestion</a></div>';
   }
 };
+function googleCard() {
+  return '<article class="g-review"><div class="g-copy"><div class="eyebrow">Loved your stay?</div><div class="stars" aria-hidden="true">★★★★★</div><h3>Leave us a Google review</h3><p>We\'re a small family business, and a few kind words on Google really help other guests find Forge Cottage. It only takes a minute, and we read every one.</p><a class="btn" href="' + esc(GUIDE.googleReview) + '" target="_blank" rel="noopener">' + WEB_ICON + ' Write a Google review</a></div>' +
+    '<div class="g-qr">' + qr("google", 150) + '<span class="small">Or scan with your phone camera</span></div></article>';
+}
 function taxi() { return '<div class="notice green"><strong>Need a taxi?</strong> City Cabs: <b>' + telLink("01745 582 277") + '</b>. Please give clear directions, as our postcode doesn\'t take you right to the property. Use <span class="mono">' + GUIDE.location.gps + '</span> or what3words <span class="mono">' + GUIDE.location.w3w + "</span>.</div>"; }
 
 function home() {
