@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@400;700&family=Raleway:wght@400;500;600;700&display=swap">
 <style>
-/* Layout: a home screen of large touch tiles over a hillside hero; each tile opens a full-screen section with a fixed Home bar. Built for an iPad on a stand, works on phones too. */
+/* Layout: a home screen of large touch tiles over a hillside hero; each tile opens a full-screen section with a fixed Home bar. Guests open it on their own phones by scanning the QR code on the printed welcome note. */
 :root {
   --forest: #2e4a3b;      /* brand green from the printed guide */
   --forest-deep: #1f3329;
@@ -160,10 +160,7 @@ ul.list { margin: 0; padding-left: 1.2em; display: grid; gap: 8px; }
 a.tel { color: inherit; text-decoration: none; }
 @media (max-width: 699px) { a.tel { text-decoration: underline; } }
 .map-btn { align-self: flex-start; padding: 8px 14px; font-size: 15px; background: var(--ok-bg); color: var(--forest); }
-.modal { position: fixed; inset: 0; z-index: 20; background: rgba(20,32,26,.55); display: flex; align-items: center; justify-content: center; padding: 20px; }
 [hidden] { display: none !important; }
-.modal-box { background: var(--card); border-radius: var(--radius); padding: 28px; max-width: 360px; width: 100%; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; }
-.modal-box .qr img { width: 220px; height: 220px; }
 .share-hero { position: relative; border-radius: var(--radius); overflow: hidden; background: var(--forest-deep); color: #fff; }
 .share-hero .hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .5; }
 .share-hero-in { position: relative; padding: 40px 32px; display: grid; gap: 10px; max-width: 34em; }
@@ -204,17 +201,11 @@ a.tel { color: inherit; text-decoration: none; }
 .g-review p { font-style: italic; color: var(--muted); max-width: 34em; }
 .g-review .stars { color: var(--gold); font-size: 22px; letter-spacing: 4px; line-height: 1; }
 .g-review .btn { background: var(--forest); color: #fff; margin-top: 4px; }
-.g-review .g-qr { display: grid; justify-items: center; gap: 6px; flex: none; }
-.g-review .g-qr .small { text-align: center; max-width: 12em; }
 @media (prefers-reduced-motion: reduce) { .tile:active { transform: none; } }
 </style>
 </head>
 <body>
 <main id="app"></main>
-<div id="map-modal" class="modal" hidden><div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="map-title">
-  <h3 id="map-title"></h3><div class="qr"><img id="map-qr" width="220" height="220" alt="QR code for directions"></div>
-  <p id="map-text">Scan with your phone camera to open directions from the cottage in Google Maps.</p>
-  <button class="btn" id="map-close">Close</button></div></div>
 
 <script>
 /* ======================================================================
@@ -233,8 +224,7 @@ var GUIDE = {
   facebook: "https://www.facebook.com/profile.php?id=100063806363139",
   googleReview: "https://search.google.com/local/writereview?placeid=ChIJVQuw8RQtZUgRDmmC6c-elM8",
   signup: "",              /* paste the mailing-list sign-up link here */
-  location: { postcode: "LL16 4HY", gps: "53.199508, -3.351965", w3w: "///forecast.gratuity.farm" },
-  idleMinutes: 3           /* return to the home screen after this many minutes untouched */
+  location: { postcode: "LL16 4HY", gps: "53.199508, -3.351965", w3w: "///forecast.gratuity.farm" }
 };
 
 var EAT = [
@@ -407,7 +397,7 @@ var SECTIONS = [
 ];
 
 function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
-/* On a phone, Directions opens Google Maps; on the iPad it shows a QR code to scan */
+/* Directions open Google Maps on the guest's phone, starting from the cottage */
 function mapUrl(p) {
   var dest = p.ll || [p.n, p.where === "Denbigh town centre" ? "" : p.where, p.pc, "Wales"].filter(Boolean).join(", ");
   return "https://www.google.com/maps/dir/?api=1&origin=" + GUIDE.location.gps.replace(/\s/g, "") + "&destination=" + encodeURIComponent(dest);
@@ -416,19 +406,16 @@ function walkUrl(w) {
   return "https://www.google.com/maps/dir/?api=1&origin=" + GUIDE.location.gps.replace(/\s/g, "") + "&destination=" + encodeURIComponent(w.dest);
 }
 var ROUTE_ICON = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>';
-function isPhone() { return true; } /* guide is used on guests' own phones, so links always open directly */
 var PHONE_ICON = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>';
-/* Phone numbers: tap to call on a phone; on the iPad they just show the number */
-function callBtn(num) { return '<a class="btn call-btn" data-tel href="tel:' + num.replace(/\s/g, "") + '">' + PHONE_ICON + " " + esc(num) + "</a>"; }
-function telLink(num) { return '<a class="tel" data-tel href="tel:' + num.replace(/\s/g, "") + '">' + esc(num) + "</a>"; }
-function slug(n) { return n.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
+/* Phone numbers: tap to call */
+function callBtn(num) { return '<a class="btn call-btn" href="tel:' + num.replace(/\s/g, "") + '">' + PHONE_ICON + " " + esc(num) + "</a>"; }
+function telLink(num) { return '<a class="tel" href="tel:' + num.replace(/\s/g, "") + '">' + esc(num) + "</a>"; }
 var MAP_ICON = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"><path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg>';
 var FB_LOGO = '<svg class="brand-logo" viewBox="0 0 24 24" role="img" aria-label="Facebook" style="stroke:none"><circle cx="12" cy="12" r="12" fill="#1877F2"/><path fill="#fff" d="M13.4 19.5v-6h2l.3-2.4h-2.3V9.6c0-.7.2-1.2 1.2-1.2h1.2V6.3c-.2 0-1-.1-1.8-.1-1.8 0-3 1.1-3 3.1v1.8H9v2.4h2v6z"/></svg>';
 var IG_LOGO = '<svg class="brand-logo" viewBox="0 0 24 24" role="img" aria-label="Instagram" style="stroke:none"><defs><linearGradient id="igg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FEDA75"/><stop offset=".35" stop-color="#FA7E1E"/><stop offset=".6" stop-color="#D62976"/><stop offset=".85" stop-color="#962FBF"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs><rect width="24" height="24" rx="6" fill="url(#igg)"/><rect x="5.5" y="5.5" width="13" height="13" rx="3.8" fill="none" stroke="#fff" stroke-width="1.7"/><circle cx="12" cy="12" r="3.1" fill="none" stroke="#fff" stroke-width="1.7"/><circle cx="15.9" cy="8.1" r=".95" fill="#fff"/></svg>';
 function social(name, inner) { return '<span class="social-link" role="link" tabindex="0" data-social="' + name + '">' + inner + "</span>"; }
-var SOCIAL = { facebook: ["Our Facebook page", "Scan with your phone camera to open our Facebook page, then tap Check in or Like."], instagram: ["Our Instagram", "Scan with your phone camera to open our Instagram and follow us."], website: ["Escape to the Stables", "Scan with your phone camera to open our website and book your next stay."] };
 function icon(id) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICONS[id] + "</svg>"; }
-/* QR codes are image files in img/ (qr-wifi, qr-facebook, qr-instagram, qr-website, qr-signup) */
+/* The Wi-Fi QR code is img/qr-wifi.png: guests press and hold it to join */
 function qr(name, size) { return '<div class="qr"><img src="img/qr-' + name + '.png" width="' + size + '" height="' + size + '" alt="QR code"></div>'; }
 function hostsLine() { return GUIDE.hosts.map(function (h) { return h.name + ": <b>" + telLink(h.phone) + "</b>"; }).join(" &nbsp;·&nbsp; "); }
 
@@ -440,14 +427,14 @@ function place(p, chip) {
   if (p.walk) meta.push("Walk: <b>" + esc(p.walk) + "</b>");
   if (p.web && !p.url) meta.push("Web: <b>" + esc(p.web) + "</b>");
   return '<article class="card"><div class="head-row"><h3>' + esc(p.n) + "</h3>" + (chip || "") + "</div><p>" + esc(p.t) + "</p>" + (meta.length ? '<div class="meta">' + meta.join("") + "</div>" : "") +
-    '<div class="actions">' + (p.tel ? callBtn(p.tel) : "") + '<a class="btn map-btn" target="_blank" rel="noopener" href="' + esc(mapUrl(p)) + '" data-map="' + slug(p.n) + '" data-name="' + esc(p.n) + '">' + MAP_ICON + " Directions</a>" + (p.url ? '<a class="btn map-btn" target="_blank" rel="noopener" href="' + esc(p.url) + '">' + WEB_ICON + " Website</a>" : "") + "</div></article>";
+    '<div class="actions">' + (p.tel ? callBtn(p.tel) : "") + '<a class="btn map-btn" target="_blank" rel="noopener" href="' + esc(mapUrl(p)) + '">' + MAP_ICON + " Directions</a>" + (p.url ? '<a class="btn map-btn" target="_blank" rel="noopener" href="' + esc(p.url) + '">' + WEB_ICON + " Website</a>" : "") + "</div></article>";
 }
 var WEB_ICON = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>';
 
 var VIEWS = {
   wifi: function () {
     return '<div class="card" style="flex-direction:row;flex-wrap:wrap;gap:24px;align-items:center">' + qr('wifi', 180) +
-      '<div style="display:grid;gap:10px;min-width:0"><div class="eyebrow">Free Wi-Fi</div><div>Network<br><span style="font-family:var(--font-display);font-size:28px;color:var(--forest);font-weight:600">' + esc(GUIDE.wifi.network) + '</span></div><div>Password<br><span class="mono" style="font-size:24px">' + esc(GUIDE.wifi.password) + '</span></div>' + (isPhone() ? '<ol class="scan-steps"><li><b>Press and hold</b> the code with your finger.</li><li>Tap <b>Join network</b> in the menu that appears. You\'re connected.</li></ol>' : '<ol class="scan-steps"><li>Open the <b>camera</b> on your phone and point it at the code.</li><li>Tap the <b>Wi-Fi</b> message that pops up, then <b>Join</b>. You\'re connected.</li></ol><p class="small">Viewing this guide on your phone? Press and hold the code and tap <b>Join network</b>.</p>') + '<p class="small">Code not working? Go to Wi-Fi in your phone\'s settings, choose ' + esc(GUIDE.wifi.network) + ' and type the password.</p></div></div>';
+      '<div style="display:grid;gap:10px;min-width:0"><div class="eyebrow">Free Wi-Fi</div><div>Network<br><span style="font-family:var(--font-display);font-size:28px;color:var(--forest);font-weight:600">' + esc(GUIDE.wifi.network) + '</span></div><div>Password<br><span class="mono" style="font-size:24px">' + esc(GUIDE.wifi.password) + '</span></div>' + '<ol class="scan-steps"><li><b>Press and hold</b> the code with your finger.</li><li>Tap <b>Join network</b> in the menu that appears. You\'re connected.</li></ol>' + '<p class="small">Code not working? Go to Wi-Fi in your phone\'s settings, choose ' + esc(GUIDE.wifi.network) + ' and type the password.</p></div></div>';
   },
   rules: function () {
     var r = ["No smoking", "No parties (maximum 4 guests)", "No pets", "No outdoor music after 8.30pm", "Respect our neighbours", "Please report any damage"];
@@ -510,8 +497,8 @@ var VIEWS = {
         return '<article class="card walk">' + (w.img ? '<figure class="walk-photo"><img loading="lazy" src="' + esc(w.img) + '" alt="' + esc(w.alt) + '"><figcaption>Photo: <a href="' + esc(w.creditUrl) + '" target="_blank" rel="noopener">' + esc(w.credit) + '</a></figcaption></figure>' : '') + '<div class="eyebrow">Walk ' + (i + 1) + ' · Circular</div><h3>' + esc(w.n) + '</h3>' +
           '<dl class="walk-stats"><div><dt>Distance</dt><dd>' + esc(w.dist) + '</dd></div><div><dt>Time</dt><dd>' + esc(w.time) + '</dd></div><div><dt>Grade</dt><dd>' + esc(w.type) + '</dd></div></dl>' +
           '<p>' + esc(w.t) + '</p><p class="small"><b>Where to park:</b> ' + esc(w.park) + '</p>' +
-          '<div class="actions"><a class="btn map-btn" target="_blank" rel="noopener" href="' + esc(walkUrl(w)) + '" data-map="' + w.slug + '" data-name="' + esc(w.n) + '">' + MAP_ICON + ' Directions to the car park</a>' +
-          '<a class="btn map-btn" target="_blank" rel="noopener" href="' + esc(w.route) + '" data-map="route-' + w.slug + '" data-kind="route" data-name="' + esc(w.n) + '">' + ROUTE_ICON + ' Route map</a></div></article>';
+          '<div class="actions"><a class="btn map-btn" target="_blank" rel="noopener" href="' + esc(walkUrl(w)) + '">' + MAP_ICON + ' Directions to the car park</a>' +
+          '<a class="btn map-btn" target="_blank" rel="noopener" href="' + esc(w.route) + '">' + ROUTE_ICON + ' Route map</a></div></article>';
       }).join("") +
       '<div class="notice"><strong>Before you set off:</strong> wear sturdy footwear, as paths can be muddy, and check the weather, as the ridge is exposed. Take a torch for late-afternoon returns in autumn and winter.</div>';
   },
@@ -588,14 +575,13 @@ var VIEWS = {
   }
 };
 function googleCard() {
-  return '<article class="g-review"><div class="g-copy"><div class="eyebrow">Loved your stay?</div><div class="stars" aria-hidden="true">★★★★★</div><h3>Leave us a Google review</h3><p>We\'re a small family business, and a few kind words on Google really help other guests find Forge Cottage. It only takes a minute, and we read every one.</p><a class="btn" href="' + esc(GUIDE.googleReview) + '" target="_blank" rel="noopener">' + WEB_ICON + ' Write a Google review</a></div>' +
-    '<div class="g-qr">' + qr("google", 150) + '<span class="small">Or scan with your phone camera</span></div></article>';
+  return '<article class="g-review"><div class="g-copy"><div class="eyebrow">Loved your stay?</div><div class="stars" aria-hidden="true">★★★★★</div><h3>Leave us a Google review</h3><p>We\'re a small family business, and a few kind words on Google really help other guests find Forge Cottage. It only takes a minute, and we read every one.</p><a class="btn" href="' + esc(GUIDE.googleReview) + '" target="_blank" rel="noopener">' + WEB_ICON + ' Write a Google review</a></div></article>';
 }
 function taxi() { return '<div class="notice green"><strong>Need a taxi?</strong> City Cabs: <b>' + telLink("01745 582 277") + '</b>. Please give clear directions, as our postcode doesn\'t take you right to the property. Use <span class="mono">' + GUIDE.location.gps + '</span> or what3words <span class="mono">' + GUIDE.location.w3w + "</span>.</div>"; }
 
 function home() {
   return '<header class="hero"><img class="hero-bg" src="img/hills.jpg" alt=""><div class="wrap"><div><div class="place">' + GUIDE.cottage + " · " + GUIDE.area + '</div><h1>Welcome to<br><em>' + GUIDE.brand + '</em></h1><p class="lede">We\'re so glad you\'re here. Tap a tile below for anything you need during your stay.</p></div>' +
-    '<div class="wifi-card">' + qr('wifi', 96) + '<div><div class="eyebrow">Free Wi-Fi</div><div class="net">' + esc(GUIDE.wifi.network) + '</div><div style="margin-top:4px"><span class="pw">' + esc(GUIDE.wifi.password) + '</span></div><p class="scan-tip">' + (isPhone() ? '<b>To join:</b> press and hold the code, then tap <b>Join network</b>.' : '<b>To join on your phone:</b> open the camera, point it at this code, then tap the Wi-Fi message that pops up. Or open this guide on your phone, press and hold the code and tap <b>Join network</b>.') + "</p></div></div></div></header>" +
+    '<div class="wifi-card">' + qr('wifi', 96) + '<div><div class="eyebrow">Free Wi-Fi</div><div class="net">' + esc(GUIDE.wifi.network) + '</div><div style="margin-top:4px"><span class="pw">' + esc(GUIDE.wifi.password) + '</span></div><p class="scan-tip">' + '<b>To join:</b> press and hold the code, then tap <b>Join network</b>.' + "</p></div></div></div></header>" +
     '<div class="wrap"><nav class="tiles" aria-label="Guest guide sections">' +
     SECTIONS.filter(function (s) { return !s.hidden; }).map(function (s) { return '<button class="tile' + (s.feature ? " feature" : "") + (s.alt ? " alt" : "") + (s.wide ? " wide" : "") + '" data-go="' + s.id + '">' + icon(s.id) + "<b>" + s.title + "</b><span>" + s.blurb + "</span>" + (s.id === "stay" ? '<span class="social">' + social("facebook", FB_LOGO) + social("instagram", IG_LOGO) + "</span>" : "") + "</button>" + (s.id === "stay" ? bookDirect() : ""); }).join("") +
     '</nav><div class="foot"><span>Need us? ' + hostsLine() + "</span><span>" + esc(GUIDE.email) + "</span></div></div>";
@@ -623,7 +609,6 @@ function gate() {
     '<button class="btn gate-btn" data-accept>I\'ve read the house rules</button></div></div>';
 }
 function render() {
-  document.getElementById("map-modal").hidden = true;
   var id = (location.hash || "").replace("#", "");
   document.getElementById("app").innerHTML = !rulesOK() ? gate() : VIEWS[id] ? section(id) : home();
   window.scrollTo(0, 0);
@@ -640,13 +625,7 @@ document.addEventListener("click", function (e) {
   if (e.target.closest && e.target.closest("[data-accept]")) { rulesReadNow = true; try { localStorage.setItem(RULES_KEY, String(Date.now())); } catch (err) {} if (location.hash) history.replaceState(null, "", location.pathname + location.search); render(); return; }
   var so = e.target.closest ? e.target.closest("[data-social]") : null;
   if (so) { e.preventDefault(); e.stopPropagation(); var k = so.getAttribute("data-social"), url = GUIDE[k];
-    if (isPhone()) { window.open(url, "_blank", "noopener"); return; }
-    document.getElementById("map-title").textContent = SOCIAL[k][0]; document.getElementById("map-qr").src = "img/qr-" + k + ".png"; document.getElementById("map-text").textContent = SOCIAL[k][1]; document.getElementById("map-modal").hidden = false; return; }
-  var m = e.target.closest ? e.target.closest("[data-map]") : null;
-  if (e.target.closest && e.target.closest("[data-tel]") && !isPhone()) { e.preventDefault(); return; }
-  if (m && isPhone()) return;
-  if (m) { e.preventDefault(); document.getElementById("map-title").textContent = m.getAttribute("data-name"); document.getElementById("map-qr").src = "img/map/" + m.getAttribute("data-map") + ".png"; document.getElementById("map-text").textContent = m.getAttribute("data-kind") === "route" ? "Scan with your phone camera to open the route map and trail guide on your phone." : "Scan with your phone camera to open directions from the cottage in Google Maps."; document.getElementById("map-modal").hidden = false; return; }
-  if (e.target.id === "map-close" || e.target.id === "map-modal") { document.getElementById("map-modal").hidden = true; return; }
+    window.open(url, "_blank", "noopener"); return; }
   var t = e.target.closest ? e.target.closest("[data-go]") : null;
   if (!t) return;
   var id = t.getAttribute("data-go");
